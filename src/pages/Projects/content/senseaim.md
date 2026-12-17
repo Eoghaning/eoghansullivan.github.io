@@ -19,7 +19,7 @@ tags:
   - Celery
   - Django Channels
   - Daphne
-  - RESTful API Design
+  - REST APIs
   - WebSocket Protocol
   - npm
   - Docker

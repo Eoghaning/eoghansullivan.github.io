@@ -1,48 +1,50 @@
 export const SKILLS = [
   { 
     category: "Languages", 
-    items: ["Python", "Java", "JavaScript", "TypeScript", "C", "Go", "R", "SQL", "Haskell", "Prolog", "Shell", "MATLAB", "Bash", "Rust"] 
+    items: ["Python", "Java", "JavaScript", "TypeScript", "C", "Go", "R", "SQL", "Haskell", "Prolog", "Shell", "MATLAB", "Bash"] 
   },
   { 
-    category: "Libraries", 
+    category: "Libraries & Frameworks", 
     items: ["Pandas", "Matplotlib", "NumPy", "SHAP", "Recharts", "scikit-learn"] 
   },
   { 
-    category: "Web", 
+    category: "Web Development", 
     items: [
-      "React", "Django", "HTML/CSS", "Tailwind CSS", "Vite", "Git", "GitHub", "GitLab", "Netlify",
+      "React", "Express.js", "Django", "HTML/CSS", "Tailwind CSS", "Vite", "GitHub", "GitLab", "Netlify",
       "SQLite", "Redis", "Celery", "Django Channels", "Daphne",
-      "RESTful API Design", "WebSocket Protocol", "npm", "Postman API",
+      "REST APIs", "WebSocket Protocol", "npm", "Postman API",
       "Node.js", "GraphQL", "Full-Stack Web Development", "JSON"
     ] 
   },
   { 
-    category: "Systems", 
+    category: "Systems & Infrastructure", 
     items: [
       "Linux", "UNIX/GNU", "DevOps", "Windows", "Mac", "Networking",
-      "Real-time Systems", "Docker", "eSIM/pSIM",
-      "Kubernetes", "Microservices Architecture", "Observability", "Serverless Computing",
+      "Real-time Systems", "Docker", "eSIM/pSIM", "Hyper-V",
+      "Kubernetes", "Microservices Architecture", "Observability",
       "Compiler Design", "ANTLR", "Semantic Analysis", "Intermediate Representation"
     ] 
   },
   { 
-    category: "AI", 
+    category: "AI & Machine Learning", 
     items: [
       "ML", "AI", "MLOps", "Computer Vision", "OpenCV", "PyTorch",
-      "Generative AI", "Coding Agents", "AI Agents", "LLM APIs", "LLM Evaluation"
+      "Generative AI", "Coding Agents", "AI Agents", "LLM APIs", "LLM Evaluation",
+      "Ollama", "LLM Integration"
     ] 
   },
   { 
-    category: "Practices & Tools", 
+    category: "Engineering Practices & Tools", 
     items: [
-      "Testing", "Quality Assurance", "API Testing", "Test Case Design", "Defect Reporting",
-      "Mobile Network Testing", "eSIM Provisioning", "CI/CD", "Technical Documentation",
-      "Agile", "Jira", "Debugging", "Pseudocode", "SRE", "Prompt Engineering",
-      "Data Analysis", "Data Visualization"
+      "Testing", "Quality Assurance", "Regression Testing", "Automated Testing",
+      "API Testing", "Test Case Design", "Defect Reporting", "Mobile Network Testing",
+      "eSIM Provisioning", "CI/CD", "Technical Documentation", "Agile", "Jira", "Git",
+      "Debugging", "Pseudocode", "Prompt Engineering", "Data Cleaning", "Data Analysis",
+      "Data Visualization"
     ] 
   },
   { 
-    category: "Interpersonal", 
+    category: "Soft Skills", 
     items: [
       "Teamwork", "Communication", "Problem Solving", "Adaptability",
       "Leadership", "Time Management", "Critical Thinking", "Creativity"

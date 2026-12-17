@@ -17,6 +17,8 @@ links:
 
 Web-based tool to visualize common sorting and searching algorithms in action.
 
+![Big-O complexity chart comparing algorithm growth rates](AlgorithmAnimator-BigO.png)
+
 **Sorting Algorithms:** Bubble Sort, Selection Sort, Insertion Sort, Quick Sort (with more coming soon).
 
 **Searching Algorithms:** Linear Search, Binary Search.

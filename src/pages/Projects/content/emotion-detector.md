@@ -25,6 +25,8 @@ links:
 
 Real-time facial emotion recognition system that captures video input, detects faces, and classifies the emotion being expressed — happiness, sadness, anger, surprise, fear, disgust, or neutral.
 
+![Emoji faces for happy, sad, angry, surprised, fearful, disgusted, and neutral](emotion-detection-emotions.svg)
+
 Powered by a deep learning model trained on facial expression datasets (FER2013 / AffectNet), with OpenCV handling face detection and tracking.
 
 ## Architecture

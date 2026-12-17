@@ -8,10 +8,10 @@ export default function CV() {
           <div>
             <h1>CV</h1>
             <div className="cv-header-actions">
-              <a href="/EoghanSullivan_CV.pdf?v=3" target="_blank" rel="noopener noreferrer" className="btn-outline">
+              <a href="/EoghanSullivan_CV.pdf?v=4" target="_blank" rel="noopener noreferrer" className="btn-outline">
                 Open PDF ↗
               </a>
-              <a href="/EoghanSullivan_CV.pdf?v=3" download className="btn-primary">
+              <a href="/EoghanSullivan_CV.pdf?v=4" download className="btn-primary">
                 Download CV ↓
               </a>
             </div>
@@ -39,21 +39,25 @@ export default function CV() {
           <div className="cv-item cv-exp-row">
             <div className="cv-timeline-date">
               <span>Experience</span>
-              <strong>May 2026 – Nov 2026</strong>
+              <strong>May 2026 – November 2026</strong>
             </div>
             <div className="cv-exp-header">
               <div className="cv-item-title">Mobile Network Testing Intern</div>
-              <div className="cv-item-sub">1GLOBAL</div>
+              <div className="cv-item-sub">1GLOBAL | Dublin, Ireland</div>
             </div>
             <img src="/1G22.jpg" alt="1GLOBAL" className="cv-exp-img" />
             <ul className="cv-bullets">
-              <li>Ran extensive tests on SIMs & eSIMs – calls, SMS, data, call forwarding, tethering, Wi-Fi speed, voicemail, barring, roaming, etc.</li>
-              <li>Used Postman API for REST requests to create accounts, provision eSIMs, and debug provisioning issues.</li>
-              <li>Filed detailed bug reports and tracked defects in Jira; analysed OCS CDR logs to verify call/SMS/data records.</li>
-              <li>Handled number porting across countries – initiated ports, ran live test calls, and confirmed completion.</li>
+              <li>Contributed to the pre-launch validation of <strong>Lidl Connect Ireland</strong>, launched in October 2026, performing functional, regression, exploratory and interoperability testing across physical iOS and Android devices.</li>
+              <li>Worked across three MVNO projects: <strong>Lidl Connect Ireland, Monzo Mobile UK and Revolut Mobile Germany</strong>, testing SIM/eSIM provisioning, activation, QR activation, eSIM swaps, APN configuration, network registration, roaming and international number porting.</li>
+              <li>Validated telecommunications services including voice calls, SMS, mobile data, voicemail, call forwarding, conference calling, call barring, tethering and OTP verification.</li>
+              <li>Conducted cross-operator testing across Lidl Connect, Monzo Mobile, Revolut Mobile, Tesco Mobile, Eir, Vodafone and Three, assessing voice, SMS, data connectivity, roaming and network interoperability.</li>
+              <li>Participated in international field testing in <strong>Belfast, Northern Ireland</strong>, carrying out real-world mobile network tests for Monzo Mobile.</li>
+              <li>Used <strong>Postman</strong> to execute REST API requests, create test accounts, provision eSIMs and investigate provisioning issues, validating API responses and generated test data.</li>
+              <li>Analysed <strong>OCS Call Detail Records (CDRs)</strong> to verify call, SMS and mobile data records against expected results, identifying discrepancies in service behaviour and billing records.</li>
+              <li>Executed test cases, documented results and raised defects using <strong>Xray/Jira</strong>, performing retests and regression testing to verify fixes. Collaborated with QA, software and network engineers in an Agile environment.</li>
             </ul>
             <div className="cv-tags">
-              {["JavaScript", "Postman API", "Windows", "Mac", "Jira", "Debugging", "Testing", "Problem Solving", "Agile", "Teamwork", "Communication", "Technical Documentation", "Adaptability", "Critical Thinking"].map(tag => (
+              {["JavaScript", "Postman", "Xray", "Jira", "Windows", "Mac", "Debugging", "Testing", "Problem Solving", "Agile", "Teamwork", "Communication", "Technical Documentation", "Adaptability", "Critical Thinking"].map(tag => (
                 <span key={tag} className="cv-tag">{tag}</span>
               ))}
             </div>

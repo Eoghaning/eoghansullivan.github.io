@@ -40,9 +40,10 @@ const TAG_ALIASES = {
   "artificial intelligence": "AI",
   "continuous integration":  "CI/CD",
   "continuous deployment":   "CI/CD",
-  "rest":                    "RESTful API Design",
-  "restful":                 "RESTful API Design",
-  "api":                     "RESTful API Design",
+  "rest":                    "REST APIs",
+  "restful":                 "REST APIs",
+  "restful api design":      "REST APIs",
+  "api":                     "REST APIs",
   "websocket":               "WebSocket Protocol",
   "web socket":              "WebSocket Protocol",
   "js":                      "JavaScript",
@@ -227,7 +228,7 @@ export default function Projects() {
     return (
       <div
         key={project.title}
-        className={`project-card project-card--${index % 4} clickable-card${project.status === 'coming-soon' ? ' project-card-coming' : ''}`}
+        className={`project-card project-card--${project.type === 'main' ? 'featured' : 'non-featured'} clickable-card${project.status === 'coming-soon' ? ' project-card-coming' : ''}`}
         onClick={() => openProject(project)}
         tabIndex={0}
         onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openProject(project); } }}

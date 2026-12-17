@@ -16,6 +16,8 @@ links:
 
 Group project analysing a Portuguese bank's marketing campaign to understand which customer characteristics and prior campaign outcomes are associated with subscribing to a term deposit. The report describes 11,162 customer records and examines age, account balance, campaign contacts, job, marital status, housing-loan status, and the previous campaign outcome.
 
+![Kaggle data and server illustration](BankMarketing-Kaggle.png)
+
 ## Analysis workflow
 
 - Checked the selected data for missing values and reviewed the distribution of each feature.

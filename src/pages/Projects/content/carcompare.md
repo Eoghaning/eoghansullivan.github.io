@@ -19,7 +19,7 @@ tags:
   - Docker
   - Git
   - GitHub
-  - RESTful API Design
+  - REST APIs
   - Full-Stack Web Development
   - UI/UX Design
   - Testing

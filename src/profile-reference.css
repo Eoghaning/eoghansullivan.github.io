@@ -345,6 +345,8 @@ body.light-mode .hero-card {
 
 .skill-group:nth-child(3),
 .skill-group:nth-child(4),
+.skill-group:nth-child(5),
+.skill-group:nth-child(6),
 .skill-group:last-child {
   grid-column: 1 / -1;
 }
@@ -475,7 +477,7 @@ body.light-mode .hero-card {
 
 .common-filters-label {
   color: #625866;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 700;
 }
 
@@ -486,13 +488,13 @@ body.light-mode .hero-card {
 }
 
 .common-filter {
-  padding: 4px 9px;
+  padding: 7px 12px;
   color: #55485d;
   background: #fffdfa;
   border: 1px solid #cfc2d5;
   border-radius: 999px;
   cursor: pointer;
-  font: 600 11px var(--sans);
+  font: 600 14px var(--sans);
   transition: background 0.15s, border-color 0.15s, color 0.15s;
 }
 
@@ -559,16 +561,12 @@ body.light-mode .hero-card {
   line-height: 1.15;
 }
 
-.project-card--1 .project-card-banner {
+.project-card--featured .project-card-banner {
   background: #e7eddc;
 }
 
-.project-card--2 .project-card-banner {
-  background: #eadff0;
-}
-
-.project-card--3 .project-card-banner {
-  background: #e8e3f0;
+.project-card--non-featured .project-card-banner {
+  background: #e8dded;
 }
 
 .project-top {
@@ -751,7 +749,7 @@ body.light-mode .hero-card {
 .cv-timeline-date span {
   color: #8a708d;
   font-size: 10px;
-  font-weight: 750;
+  font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
@@ -759,7 +757,7 @@ body.light-mode .hero-card {
 .cv-timeline-date strong {
   color: #827787;
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 800;
   line-height: 1.5;
 }
 
@@ -1204,6 +1202,16 @@ body.light-mode .hero-card {
   max-width: min(100%, 900px);
   border-color: #e2d9e7;
   border-radius: 10px;
+}
+
+.mini-card img[alt^="Emoji faces"] {
+  max-width: 70%;
+}
+
+.mini-card img[alt="Kaggle data and server illustration"],
+.mini-card img[alt="Big-O complexity chart comparing algorithm growth rates"],
+.mini-card img[alt="Padlock and encrypted text illustration"] {
+  width: min(50%, 450px);
 }
 
 .mini-divider {
