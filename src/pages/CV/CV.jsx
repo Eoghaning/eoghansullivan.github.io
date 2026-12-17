@@ -5,39 +5,43 @@ export default function CV() {
     <section id="cv" className="page-section fade-slide-in">
       <div className="page-inner">
         <div className="section-header cv-header">
-          <h1>CV</h1>
-        </div>
-
-        <div className="download-heading">
-          <span className="download-heading-text">View/Download CV</span>
-        </div>
-
-        <div className="cv-button-wrapper">
-          <a href="/EoghanSullivan_CV.pdf?v=3" target="_blank" rel="noopener noreferrer" className="btn-primary">
-            <span>Open in Browser ↗</span>
-          </a>
-          <a href="/EoghanSullivan_CV.pdf?v=3" download className="btn-primary">
-            <span>Download CV PDF ↓</span>
-          </a>
+          <div>
+            <span className="section-kicker">CV</span>
+            <h1>Education &amp; Experience</h1>
+          </div>
+          <div className="cv-header-actions">
+            <a href="/EoghanSullivan_CV.pdf?v=3" target="_blank" rel="noopener noreferrer" className="btn-outline">
+              Open PDF ↗
+            </a>
+            <a href="/EoghanSullivan_CV.pdf?v=3" download className="btn-primary">
+              Download CV ↓
+            </a>
+          </div>
         </div>
 
         <div className="cv-block">
-          <h3 className="cv-block-title">Education & Experience</h3>
+          <h3 className="cv-block-title">Professional timeline</h3>
           <div className="cv-item cv-edu-row">
+            <div className="cv-timeline-date">
+              <span>Education</span>
+              <strong>September 2023 – May/June 2027 (expected)</strong>
+            </div>
             <div className="cv-edu-text">
-              <div className="cv-item-year">September 2023 – May/June 2027 (expected)</div>
               <div className="cv-item-title">BSc Computer Science</div>
               <div className="cv-item-sub">Dublin City University (DCU)</div>
               <ul className="cv-bullets">
-                <li><strong style={{ fontSize: "16px" }}>3rd Year Average:</strong> 2:1 (Second Class Honours, Upper Division)</li>
+                <li><strong>3rd Year Average:</strong> 2:1 (Second Class Honours, Upper Division)</li>
               </ul>
             </div>
             <img src="/I1.png" alt="DCU" className="cv-edu-img" />
           </div>
           <div className="cv-divider">________________________________________________________________________</div>
           <div className="cv-item cv-exp-row">
+            <div className="cv-timeline-date">
+              <span>Experience</span>
+              <strong>May 2026 – Nov 2026 (expected)</strong>
+            </div>
             <div className="cv-exp-header">
-              <div className="cv-item-year">May 2026 – Nov 2026 (expected)</div>
               <div className="cv-item-title">Mobile Network Testing Intern</div>
               <div className="cv-item-sub">1GLOBAL</div>
             </div>

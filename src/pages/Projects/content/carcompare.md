@@ -28,6 +28,8 @@ tags:
   - Leadership
   - Teamwork
 detail: 90+ vehicles · 29-field data model
+metric: 90+
+metricLabel: vehicles compared
 type: main
 links:
   GitLab Repo: https://gitlab.computing.dcu.ie/kella337/carcompare

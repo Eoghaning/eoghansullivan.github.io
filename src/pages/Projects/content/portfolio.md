@@ -21,7 +21,7 @@ links:
   GitHub Repo: https://github.com/Eoghaning/eoghansullivan.github.io
 ---
 
-Custom-built portfolio website to showcase projects, skills, and CV. Features a dark theme, responsive design, and interactive sections. Deployed via Netlify with continuous integration. Includes project modals, blog section with expandable posts, and CV download.
+Custom-built portfolio website to showcase projects, skills, and CV. Features a dark theme, responsive design, and interactive sections. Deployed via Netlify with continuous integration. Includes project modals and CV download.
 
 ![Portfolio screenshot](portfolio-screenshot.jpg)
 

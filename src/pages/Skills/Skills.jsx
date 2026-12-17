@@ -6,7 +6,11 @@ export default function Skills() {
     <section id="skills" className="page-section fade-slide-in">
       <div className="page-inner">
         <div className="section-header">
-          <h1>Skills</h1>
+          <div>
+            <span className="section-kicker">Skills</span>
+            <h1>Technical toolkit</h1>
+            <p className="section-description">Languages, libraries, tools, and practices I use to build software.</p>
+          </div>
         </div>
 
         <div className="skills-card">

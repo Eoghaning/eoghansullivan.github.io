@@ -16,6 +16,8 @@ tags:
   - Git
   - GitHub
 detail: Webcam · 7 emotions · Real-time
+metric: "07"
+metricLabel: emotions detected
 type: main
 links:
   GitHub Repository: https://github.com/Eoghaning/EmotionDetector

@@ -42,10 +42,6 @@ export const SKILLS = [
       "Leadership", "Time Management", "Critical Thinking", "Creativity"
     ] 
   },
-  { 
-    category: "Design", 
-    items: ["UI/UX Design"] 
-  },
 ];
 
 export const ALL_SKILL_ITEMS = SKILLS.flatMap(s => s.items);

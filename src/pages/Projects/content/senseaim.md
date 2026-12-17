@@ -35,6 +35,8 @@ tags:
   - Leadership
   - Critical Thinking
 detail: 2-person team · 53 passing tests
+metric: "53"
+metricLabel: passing tests
 type: main
 links:
   GitLab Repository: https://gitlab.computing.dcu.ie/shielse9/2026-csc1049-eoinshielslloret-aianticheat

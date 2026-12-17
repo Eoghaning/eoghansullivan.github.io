@@ -4,8 +4,8 @@ import About from "./pages/About/About";
 import Skills from "./pages/Skills/Skills";
 import Projects from "./pages/Projects/Projects";
 import CV from "./pages/CV/CV";
-import Blog from "./pages/Blog/Blog";
 import "./App.css";
+import "./profile-reference.css";
 
 export default function App() {
   const [activeSection, setActiveSection] = useState("about");
@@ -13,7 +13,7 @@ export default function App() {
   const [navbarScrolled, setNavbarScrolled] = useState(false);
   useEffect(() => {
     const handleScroll = () => {
-      const sections = ["about", "skills", "projects", "cv", "blog"];
+      const sections = ["about", "skills", "projects", "cv"];
       for (const id of sections) {
         const el = document.getElementById(id);
         if (!el) continue;
@@ -23,7 +23,9 @@ export default function App() {
           break;
         }
       }
-      setShowBackToTop(window.scrollY > 400);
+      const footer = document.querySelector(".site-footer");
+      const footerIsVisible = footer && footer.getBoundingClientRect().top < window.innerHeight;
+      setShowBackToTop(window.scrollY > 400 && !footerIsVisible);
       setNavbarScrolled(window.scrollY > 50);
     };
     window.addEventListener("scroll", handleScroll);
@@ -55,7 +57,44 @@ export default function App() {
       <Skills />
       <Projects />
       <CV />
-      <Blog />
+      <footer className="site-footer" aria-labelledby="contact-title">
+        <div className="footer-main">
+          <div className="footer-intro">
+            <span className="section-kicker">Contact</span>
+            <h2 id="contact-title">Get in touch</h2>
+            <p>
+              I’m open to software engineering opportunities and collaborative
+              projects. Feel free to reach out.
+            </p>
+          </div>
+          <div className="footer-links" aria-label="Contact details">
+            <a href="https://www.linkedin.com/in/eoghanksullivan" target="_blank" rel="noopener noreferrer">
+              <span>LinkedIn</span>
+              <strong>linkedin.com/in/eoghanksullivan</strong>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a href="https://github.com/Eoghaning" target="_blank" rel="noopener noreferrer">
+              <span>GitHub</span>
+              <strong>github.com/Eoghaning</strong>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a href="https://gitlab.computing.dcu.ie/sullive4" target="_blank" rel="noopener noreferrer">
+              <span>GitLab</span>
+              <strong>gitlab.computing.dcu.ie/sullive4</strong>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <div className="footer-location">
+              <span>Based in</span>
+              <strong>Dublin, Ireland</strong>
+              <span aria-hidden="true">•</span>
+            </div>
+          </div>
+        </div>
+        <div className="footer-bottom">
+          <span>© {new Date().getFullYear()} Eoghan Sullivan</span>
+          <a href="#about">Back to top ↑</a>
+        </div>
+      </footer>
       <button
         className={"back-to-top" + (showBackToTop ? " visible" : "")}
         onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}

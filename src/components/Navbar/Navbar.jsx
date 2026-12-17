@@ -6,8 +6,7 @@ const NAV_LINKS = [
   { label: "About", section: "About" },
   { label: "Skills", section: "Skills" },
   { label: "Projects", section: "Projects" },
-  { label: "CV", section: "CV" },
-  { label: "Blog", section: "Blog" }
+  { label: "CV", section: "CV" }
 ];
 
 const scrollTo = (id) => {
@@ -19,10 +18,7 @@ export default function Navbar({ activeSection, scrolled }) {
 
   return (
     <nav className={"nav" + (scrolled ? " nav--scrolled" : "")}>
-      <div className="nav-logo" onClick={() => scrollTo("about")}>
-        <img src="/eoghanlogo.png" alt="Eoghan Sullivan logo" className="nav-logo-img" />
-        </div>
-        <h2>Eoghan Sullivan Portfolio</h2>
+      <h2>Eoghan Sullivan Portfolio</h2>
       
       <div className={`nav-links ${menuOpen ? "open" : ""}`}>
         {NAV_LINKS.map((l) => (
@@ -35,8 +31,14 @@ export default function Navbar({ activeSection, scrolled }) {
           </button>
         ))}
       </div>
+      <a className="nav-cta" href="mailto:eoghansullivan.work@gmail.com">Get in touch</a>
       <ThemeToggle />
-      <button className={"hamburger" + (menuOpen ? " open" : "")} onClick={() => setMenuOpen(!menuOpen)}>
+      <button
+        className={"hamburger" + (menuOpen ? " open" : "")}
+        onClick={() => setMenuOpen(!menuOpen)}
+        aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+        aria-expanded={menuOpen}
+      >
         <span /><span /><span />
       </button>
     </nav>

@@ -6,7 +6,7 @@ import { ALL_SKILL_ITEMS } from "../../skills.js";
 import EmotionDetector from "../EmotionDetector/EmotionDetector.jsx";
 
 function parseFrontMatter(raw) {
-  const match = raw.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+  const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/);
   if (!match) return { attributes: {}, body: raw };
   return { attributes: parseYaml(match[1]), body: match[2] };
 }
@@ -74,17 +74,6 @@ export default function Projects() {
   const [notFound, setNotFound] = useState(false);
   const inputRef = useRef(null);
   const announceRef = useRef(null);
-  const [dotCount, setDotCount] = useState(1);
-  useEffect(() => {
-    if (skillTags.length > 0 || inputValue !== "") {
-      setDotCount(1);
-      return;
-    }
-    const interval = setInterval(() => {
-      setDotCount(prev => (prev % 3) + 1);
-    }, 500);
-    return () => clearInterval(interval);
-  }, [skillTags.length, inputValue]);
 
   const allTags = useMemo(() => {
     const tagSet = new Set(ALL_SKILL_ITEMS);
@@ -217,7 +206,7 @@ export default function Projects() {
     return (
       <div
         key={project.title}
-        className={`project-card clickable-card${project.status === 'coming-soon' ? ' project-card-coming' : ''}`}
+        className={`project-card project-card--${index % 4} clickable-card${project.status === 'coming-soon' ? ' project-card-coming' : ''}`}
         onClick={() => openProject(project)}
         tabIndex={0}
         onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openProject(project); } }}
@@ -225,20 +214,30 @@ export default function Projects() {
         {project.status === 'coming-soon' && (
           <div className="project-coming-badge">Coming Soon</div>
         )}
-        <div className="project-top">
-          <span className="project-num">0{index + 1}</span>
-          <span className="project-detail">{project.detail}</span>
-        </div>
-        <h3 className="project-title">{project.title}</h3>
-        <div className="project-subtitle">{project.subtitle}</div>
-        <p className="project-desc">{project.desc}</p>
-        <div className="project-tags">
-          {visibleTags.map((t) => (
-            <span key={t} className="project-tag">{t}</span>
-          ))}
-          {remaining > 0 && (
-            <span className="project-tag project-tag-more">+{remaining} more</span>
+        <div className="project-card-banner">
+          <div className="project-top">
+            <span className="project-num">{project.type === 'main' ? 'FEATURED PROJECT' : 'PROJECT'}</span>
+            <span className="project-detail">{project.subtitle}</span>
+          </div>
+          {project.metric && (
+            <div className="project-metric">
+              <strong>{project.metric}</strong>
+              <span>{project.metricLabel}</span>
+            </div>
           )}
+          {project.detail && <div className="project-detail-context">{project.detail}</div>}
+        </div>
+        <div className="project-card-content">
+          <h3 className="project-title">{project.title}</h3>
+          <p className="project-desc">{project.desc}</p>
+          <div className="project-tags">
+            {visibleTags.map((t) => (
+              <span key={t} className="project-tag">{t}</span>
+            ))}
+            {remaining > 0 && (
+              <span className="project-tag project-tag-more">+{remaining} more</span>
+            )}
+          </div>
         </div>
       </div>
     );
@@ -249,51 +248,50 @@ export default function Projects() {
       <section id="projects" className="page-section fade-slide-in">
         <div aria-live="polite" aria-atomic="true" ref={announceRef} className="sr-only" />
         <div className="page-inner">
-          <div className="section-header">
-            <h1>My Projects</h1>
-          </div>
-
-          <div className="search-container">
-            <div className="skill-input-wrapper" onClick={() => inputRef.current?.focus()}>
-              {skillTags.map((tag, i) => (
-                <span key={i} className="skill-chip">
-                  {tag}
-                  <button className="skill-chip-remove" onClick={(e) => { e.stopPropagation(); removeTag(i); }} tabIndex={0}>×</button>
-                </span>
-              ))}
-              <div style={{ position: 'relative', flex: 1, minWidth: '80px' }}>
-                <input
-                  ref={inputRef}
-                  type="text"
-                  placeholder=""
-                  value={inputValue}
-                  onChange={(e) => setInputValue(e.target.value)}
-                  onKeyDown={handleKeyDown}
-                  className="skill-search-inner"
-                />
-                {skillTags.length === 0 && inputValue === "" && (
-                  <span className="skill-placeholder">
-                    Filter by skills<span className="dot-anim"><span style={{ opacity: dotCount >= 1 ? 1 : 0 }}>.</span><span style={{ opacity: dotCount >= 2 ? 1 : 0 }}>.</span><span style={{ opacity: dotCount >= 3 ? 1 : 0 }}>.</span></span>{" "}
-                    <span className="skill-placeholder-example">(e.g. React, Python, Docker)</span>
-                  </span>
+          <div className="section-header projects-section-header">
+            <div>
+              <span className="section-kicker">Projects</span>
+              <h1>Projects</h1>
+              <p className="section-description">A selection of projects I’ve built, explored, and learned from.</p>
+            </div>
+            <div className="project-filter">
+              <div className="search-container">
+                <div className="skill-input-wrapper" onClick={() => inputRef.current?.focus()}>
+                  {skillTags.map((tag, i) => (
+                    <span key={i} className="skill-chip">
+                      {tag}
+                      <button className="skill-chip-remove" onClick={(e) => { e.stopPropagation(); removeTag(i); }} tabIndex={0}>×</button>
+                    </span>
+                  ))}
+                  <div style={{ position: 'relative', flex: 1, minWidth: '80px' }}>
+                    <input
+                      ref={inputRef}
+                      type="text"
+                      placeholder=""
+                      value={inputValue}
+                      onChange={(e) => setInputValue(e.target.value)}
+                      onKeyDown={handleKeyDown}
+                      className="skill-search-inner"
+                    />
+                    {skillTags.length === 0 && inputValue === "" && (
+                      <span className="skill-placeholder">
+                        Filter by skill
+                      </span>
+                    )}
+                  </div>
+                </div>
+                {suggestions.length > 0 && (
+                  <ul className="skill-suggestions" role="listbox">
+                    {suggestions.map((s, i) => (
+                      <li key={i} className="skill-suggestion-item" role="option" tabIndex={0} onMouseDown={() => addTag(s)} onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); addTag(s); } }}>
+                        {s}
+                      </li>
+                    ))}
+                  </ul>
                 )}
+                {notFound && <div className="skill-not-found">Skill not found</div>}
               </div>
             </div>
-            {suggestions.length > 0 && (
-              <ul className="skill-suggestions" role="listbox">
-                {suggestions.map((s, i) => (
-                  <li key={i} className="skill-suggestion-item" role="option" tabIndex={0} onMouseDown={() => addTag(s)} onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); addTag(s); } }}>
-                    {s}
-                  </li>
-                ))}
-              </ul>
-            )}
-            {notFound && (
-              <div className="skill-not-found">Skill not found</div>
-            )}
-            {!notFound && (
-              <div className="search-hint">(space or enter to add — backspace to remove last)</div>
-            )}
           </div>
 
           <div className="project-count-pill">
@@ -301,7 +299,7 @@ export default function Projects() {
               ? `${totalFiltered} filtered`
               : `${totalFiltered} projects`}
           </div>
-          <h2 className="projects-heading" style={{ textAlign: 'center' }}>Main Projects</h2>
+          <h2 className="projects-heading">Featured projects</h2>
 
           <div className="projects-grid">
             {filteredMain.map((p, i) => renderProjectCard(p, i))}
