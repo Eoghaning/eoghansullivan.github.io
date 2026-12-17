@@ -7,8 +7,7 @@ export default function Skills() {
       <div className="page-inner">
         <div className="section-header">
           <div>
-            <span className="section-kicker">Skills</span>
-            <h1>Technical toolkit</h1>
+            <h1>Skills</h1>
             <p className="section-description">Languages, libraries, tools, and practices I use to build software.</p>
           </div>
         </div>

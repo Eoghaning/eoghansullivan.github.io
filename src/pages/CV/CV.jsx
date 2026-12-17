@@ -6,21 +6,20 @@ export default function CV() {
       <div className="page-inner">
         <div className="section-header cv-header">
           <div>
-            <span className="section-kicker">CV</span>
-            <h1>Education &amp; Experience</h1>
-          </div>
-          <div className="cv-header-actions">
-            <a href="/EoghanSullivan_CV.pdf?v=3" target="_blank" rel="noopener noreferrer" className="btn-outline">
-              Open PDF ↗
-            </a>
-            <a href="/EoghanSullivan_CV.pdf?v=3" download className="btn-primary">
-              Download CV ↓
-            </a>
+            <h1>CV</h1>
+            <div className="cv-header-actions">
+              <a href="/EoghanSullivan_CV.pdf?v=3" target="_blank" rel="noopener noreferrer" className="btn-outline">
+                Open PDF ↗
+              </a>
+              <a href="/EoghanSullivan_CV.pdf?v=3" download className="btn-primary">
+                Download CV ↓
+              </a>
+            </div>
           </div>
         </div>
 
         <div className="cv-block">
-          <h3 className="cv-block-title">Professional timeline</h3>
+          <h3 className="cv-block-title">Education &amp; Technical Experience</h3>
           <div className="cv-item cv-edu-row">
             <div className="cv-timeline-date">
               <span>Education</span>
@@ -30,6 +29,7 @@ export default function CV() {
               <div className="cv-item-title">BSc Computer Science</div>
               <div className="cv-item-sub">Dublin City University (DCU)</div>
               <ul className="cv-bullets">
+                <li><strong>Expected 4th Year Grade:</strong> 2:1</li>
                 <li><strong>3rd Year Average:</strong> 2:1 (Second Class Honours, Upper Division)</li>
               </ul>
             </div>
@@ -39,7 +39,7 @@ export default function CV() {
           <div className="cv-item cv-exp-row">
             <div className="cv-timeline-date">
               <span>Experience</span>
-              <strong>May 2026 – Nov 2026 (expected)</strong>
+              <strong>May 2026 – Nov 2026</strong>
             </div>
             <div className="cv-exp-header">
               <div className="cv-item-title">Mobile Network Testing Intern</div>

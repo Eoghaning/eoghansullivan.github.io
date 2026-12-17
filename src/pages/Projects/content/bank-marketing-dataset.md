@@ -8,14 +8,23 @@ tags:
   - Matplotlib
   - Data Analysis
   - Data Visualization
-detail: Customer subscription analysis
-type: more
+detail: 11,162 records · 66.2% best accuracy
+type: main
 links:
   GitHub Repo: https://github.com/Eoghaning/BankMarketingDataset
 ---
 
-Analysis of customer data from a Portuguese bank marketing campaign, exploring how customer characteristics and campaign outcomes relate to term-deposit subscriptions.
+Group project analysing a Portuguese bank's marketing campaign to understand which customer characteristics and prior campaign outcomes are associated with subscribing to a term deposit. The report describes 11,162 customer records and examines age, account balance, campaign contacts, job, marital status, housing-loan status, and the previous campaign outcome.
 
-The project includes descriptive statistics and distribution plots for numerical and categorical features, alongside a group report covering data preparation, decision-tree results, and conclusions. Features examined include age, balance, campaign contacts, previous campaign outcome, job, marital status, and housing status.
+## Analysis workflow
 
-The dataset is not included in the repository. Set the `BANK_MARKETING_CSV` environment variable to the downloaded CSV before running the analysis script.
+- Checked the selected data for missing values and reviewed the distribution of each feature.
+- Compared mean, median, and mode for numerical and categorical data, and created Matplotlib plots to make the distributions and subscription rates easier to interpret.
+- Trained and compared decision-tree classifiers using Information Gain, Gain Ratio, and Gini Index to predict the `deposit` outcome.
+- Tested tree depths from 4 to 15 and compared model accuracy and feature importance.
+
+## Findings
+
+The best reported accuracy was 66.2% with the Gini Index at depth 7. Increasing tree depth improved accuracy up to about depth 7, after which results plateaued. Previous campaign outcome (`poutcome`) was the strongest feature across the three tree methods. The analysis also found account balance to be positively skewed, with a mean well above its median.
+
+The repository includes the analysis script, report, and plots. The source CSV is not included; set the `BANK_MARKETING_CSV` environment variable to a downloaded dataset before running the script. Check the row count when choosing a dataset variant, as the report's 11,162 records may differ from other published versions.

@@ -5,7 +5,7 @@ export const SKILLS = [
   },
   { 
     category: "Libraries", 
-    items: ["Pandas", "Matplotlib", "NumPy", "SHAP", "Recharts"] 
+    items: ["Pandas", "Matplotlib", "NumPy", "SHAP", "Recharts", "scikit-learn"] 
   },
   { 
     category: "Web", 
@@ -21,19 +21,25 @@ export const SKILLS = [
     items: [
       "Linux", "UNIX/GNU", "DevOps", "Windows", "Mac", "Networking",
       "Real-time Systems", "Docker", "eSIM/pSIM",
-      "Kubernetes", "Microservices Architecture", "Observability", "Serverless Computing"
+      "Kubernetes", "Microservices Architecture", "Observability", "Serverless Computing",
+      "Compiler Design", "ANTLR", "Semantic Analysis", "Intermediate Representation"
     ] 
   },
   { 
     category: "AI", 
     items: [
       "ML", "AI", "MLOps", "Computer Vision", "OpenCV", "PyTorch",
-      "Generative AI", "Coding Agents"
+      "Generative AI", "Coding Agents", "AI Agents", "LLM APIs", "LLM Evaluation"
     ] 
   },
   { 
     category: "Practices & Tools", 
-    items: ["Testing", "CI/CD", "Technical Documentation", "Agile", "Jira", "Debugging", "Pseudocode", "SRE", "Prompt Engineering"] 
+    items: [
+      "Testing", "Quality Assurance", "API Testing", "Test Case Design", "Defect Reporting",
+      "Mobile Network Testing", "eSIM Provisioning", "CI/CD", "Technical Documentation",
+      "Agile", "Jira", "Debugging", "Pseudocode", "SRE", "Prompt Engineering",
+      "Data Analysis", "Data Visualization"
+    ] 
   },
   { 
     category: "Interpersonal", 

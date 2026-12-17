@@ -14,7 +14,7 @@ tags:
 detail: 3 generation modes · Live preview
 metric: "03"
 metricLabel: creation modes
-type: main
+type: more
 links:
   Try VibeCoder on Ancient Brain: https://run.ancientbrain.com/run.php?world=6017687883
 ---

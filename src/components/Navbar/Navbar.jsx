@@ -1,5 +1,5 @@
 import { useState } from "react";
-import ThemeToggle from "../ThemeToggle/ThemeToggle";
+import ThemeInitializer from "../ThemeToggle/ThemeToggle";
 import "./Navbar.css";
 
 const NAV_LINKS = [
@@ -32,7 +32,7 @@ export default function Navbar({ activeSection, scrolled }) {
         ))}
       </div>
       <a className="nav-cta" href="mailto:eoghansullivan.work@gmail.com">Get in touch</a>
-      <ThemeToggle />
+      <ThemeInitializer />
       <button
         className={"hamburger" + (menuOpen ? " open" : "")}
         onClick={() => setMenuOpen(!menuOpen)}

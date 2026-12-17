@@ -21,12 +21,16 @@ for (const [key, mod] of Object.entries(imageFiles)) {
   imageLookup[filename] = mod.default;
 }
 
+const FEATURED_PROJECT_ORDER = ["SenseAIm", "Bank Marketing Dataset", "CarCompare"];
+
 const ALL_PROJECTS = Object.entries(projectFiles).map(([path, raw]) => {
   const { attributes, body } = parseFrontMatter(raw);
   return { ...attributes, content: body };
 });
 
-const MAIN_PROJECTS = ALL_PROJECTS.filter(p => p.type === 'main');
+const MAIN_PROJECTS = ALL_PROJECTS
+  .filter(p => p.type === 'main')
+  .sort((a, b) => FEATURED_PROJECT_ORDER.indexOf(a.title) - FEATURED_PROJECT_ORDER.indexOf(b.title));
 const MORE_PROJECTS = ALL_PROJECTS.filter(p => p.type === 'more');
 
 const TAG_ALIASES = {
@@ -56,6 +60,8 @@ const TAG_ALIASES = {
   "css":                     "HTML/CSS",
 };
 
+const COMMON_FILTERS = ["Python", "React", "AI", "Testing"];
+
 const resolveTag = (input, allTags) => {
   const lower = input.trim().toLowerCase();
   if (TAG_ALIASES[lower]) return TAG_ALIASES[lower];
@@ -67,7 +73,7 @@ const resolveTag = (input, allTags) => {
 export default function Projects() {
   const [selectedProject, setSelectedProject] = useState(null);
   const [showDemo, setShowDemo] = useState(false);
-  const [moreOpen, setMoreOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(true);
   const [skillTags, setSkillTags] = useState([]);
   const [inputValue, setInputValue] = useState("");
   const [suggestions, setSuggestions] = useState([]);
@@ -137,6 +143,17 @@ export default function Projects() {
     }
   };
 
+  const toggleCommonFilter = (tag) => {
+    const index = skillTags.findIndex(
+      selected => selected.toLowerCase() === tag.toLowerCase()
+    );
+    if (index >= 0) {
+      removeTag(index);
+    } else {
+      addTag(tag);
+    }
+  };
+
   const handleKeyDown = (e) => {
     if (e.key === " " || e.key === "Enter") {
       e.preventDefault();
@@ -164,8 +181,9 @@ export default function Projects() {
 
   const filteredMain = useMemo(() => filterProjects(MAIN_PROJECTS), [skillTags]);
   const filteredMore = useMemo(() => filterProjects(MORE_PROJECTS), [skillTags]);
+  const filteredAll = useMemo(() => filterProjects(ALL_PROJECTS), [skillTags]);
 
-  const totalFiltered = filteredMain.length + filteredMore.length;
+  const totalFiltered = filteredAll.length;
   const openProject = (project) => {
     setSelectedProject(project);
     document.body.style.overflow = 'hidden';
@@ -202,6 +220,9 @@ export default function Projects() {
     const MAX_VISIBLE_TAGS = 5;
     const visibleTags = allTags.slice(0, MAX_VISIBLE_TAGS);
     const remaining = allTags.length - MAX_VISIBLE_TAGS;
+    const projectNumber = String(index + 1).padStart(2, "0");
+    const projectDetail = project.detail ||
+      (project.metric ? `${project.metric} ${project.metricLabel}` : project.subtitle);
 
     return (
       <div
@@ -216,19 +237,13 @@ export default function Projects() {
         )}
         <div className="project-card-banner">
           <div className="project-top">
-            <span className="project-num">{project.type === 'main' ? 'FEATURED PROJECT' : 'PROJECT'}</span>
-            <span className="project-detail">{project.subtitle}</span>
+            <span className="project-num">{projectNumber}</span>
+            <span className="project-detail">{projectDetail}</span>
           </div>
-          {project.metric && (
-            <div className="project-metric">
-              <strong>{project.metric}</strong>
-              <span>{project.metricLabel}</span>
-            </div>
-          )}
-          {project.detail && <div className="project-detail-context">{project.detail}</div>}
+          <h3 className="project-title project-card-title">{project.title}</h3>
         </div>
         <div className="project-card-content">
-          <h3 className="project-title">{project.title}</h3>
+          <p className="project-subtitle">{project.subtitle}</p>
           <p className="project-desc">{project.desc}</p>
           <div className="project-tags">
             {visibleTags.map((t) => (
@@ -250,73 +265,110 @@ export default function Projects() {
         <div className="page-inner">
           <div className="section-header projects-section-header">
             <div>
-              <span className="section-kicker">Projects</span>
               <h1>Projects</h1>
               <p className="section-description">A selection of projects I’ve built, explored, and learned from.</p>
             </div>
-            <div className="project-filter">
-              <div className="search-container">
-                <div className="skill-input-wrapper" onClick={() => inputRef.current?.focus()}>
-                  {skillTags.map((tag, i) => (
-                    <span key={i} className="skill-chip">
-                      {tag}
-                      <button className="skill-chip-remove" onClick={(e) => { e.stopPropagation(); removeTag(i); }} tabIndex={0}>×</button>
+          </div>
+          <div className="project-filter">
+            <label className="skill-filter-label" htmlFor="project-skill-filter">
+              Filter by skill
+            </label>
+            <div className="search-container">
+              <div className="skill-input-wrapper" onClick={() => inputRef.current?.focus()}>
+                {skillTags.map((tag, i) => (
+                  <span key={i} className="skill-chip">
+                    {tag}
+                    <button className="skill-chip-remove" onClick={(e) => { e.stopPropagation(); removeTag(i); }} tabIndex={0}>×</button>
+                  </span>
+                ))}
+                <div style={{ position: 'relative', flex: 1, minWidth: '80px' }}>
+                  <input
+                    ref={inputRef}
+                    id="project-skill-filter"
+                    type="text"
+                    placeholder=""
+                    value={inputValue}
+                    onChange={(e) => setInputValue(e.target.value)}
+                    onKeyDown={handleKeyDown}
+                    className="skill-search-inner"
+                  />
+                  {skillTags.length === 0 && inputValue === "" && (
+                    <span className="skill-placeholder">
+                      Python, React, AI...
                     </span>
-                  ))}
-                  <div style={{ position: 'relative', flex: 1, minWidth: '80px' }}>
-                    <input
-                      ref={inputRef}
-                      type="text"
-                      placeholder=""
-                      value={inputValue}
-                      onChange={(e) => setInputValue(e.target.value)}
-                      onKeyDown={handleKeyDown}
-                      className="skill-search-inner"
-                    />
-                    {skillTags.length === 0 && inputValue === "" && (
-                      <span className="skill-placeholder">
-                        Filter by skill
-                      </span>
-                    )}
-                  </div>
+                  )}
                 </div>
-                {suggestions.length > 0 && (
-                  <ul className="skill-suggestions" role="listbox">
-                    {suggestions.map((s, i) => (
-                      <li key={i} className="skill-suggestion-item" role="option" tabIndex={0} onMouseDown={() => addTag(s)} onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); addTag(s); } }}>
-                        {s}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-                {notFound && <div className="skill-not-found">Skill not found</div>}
+              </div>
+              {suggestions.length > 0 && (
+                <ul className="skill-suggestions" role="listbox">
+                  {suggestions.map((s, i) => (
+                    <li key={i} className="skill-suggestion-item" role="option" tabIndex={0} onMouseDown={() => addTag(s)} onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); addTag(s); } }}>
+                      {s}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {notFound && <div className="skill-not-found">Skill not found</div>}
+            </div>
+            <div className="project-filter-count">
+              <div className="project-count-pill">
+                {skillTags.length > 0
+                  ? `${totalFiltered} filtered`
+                  : `${totalFiltered} projects`}
+              </div>
+            </div>
+            <div className="common-filters" role="group" aria-label="Common skill filters">
+              <span className="common-filters-label">Common filters</span>
+              <div className="common-filter-options">
+                {COMMON_FILTERS.map(tag => {
+                  const selected = skillTags.some(
+                    skill => skill.toLowerCase() === tag.toLowerCase()
+                  );
+                  return (
+                    <button
+                      key={tag}
+                      type="button"
+                      className={`common-filter${selected ? " active" : ""}`}
+                      aria-pressed={selected}
+                      onClick={() => toggleCommonFilter(tag)}
+                    >
+                      {tag}
+                    </button>
+                  );
+                })}
               </div>
             </div>
           </div>
 
-          <div className="project-count-pill">
-            {skillTags.length > 0
-              ? `${totalFiltered} filtered`
-              : `${totalFiltered} projects`}
-          </div>
-          <h2 className="projects-heading">Featured projects</h2>
+          {skillTags.length > 0 ? (
+            filteredAll.length > 0 ? (
+              <div className="projects-grid">
+                {filteredAll.map((p, i) => renderProjectCard(p, i))}
+              </div>
+            ) : (
+              <p className="project-empty-state">No projects match those skills.</p>
+            )
+          ) : (
+            <>
+              <h2 className="projects-heading">Featured projects</h2>
+              <div className="projects-grid">
+                {filteredMain.map((p, i) => renderProjectCard(p, i))}
+              </div>
 
-          <div className="projects-grid">
-            {filteredMain.map((p, i) => renderProjectCard(p, i))}
-          </div>
-
-          {filteredMore.length > 0 && (
-            <div className="more-section">
-              <button className="more-toggle" onClick={() => setMoreOpen(o => !o)} aria-expanded={moreOpen}>
-                <span className="more-toggle-icon" style={{ display: 'inline-block', transform: moreOpen ? 'rotate(0deg)' : 'rotate(-90deg)', transition: 'transform 0.2s' }}>↓</span>
-                More Projects
-              </button>
-              {moreOpen && (
-                <div className="projects-grid">
-                  {filteredMore.map((p, i) => renderProjectCard(p, i))}
+              {filteredMore.length > 0 && (
+                <div className="more-section">
+                  <button className="more-toggle" onClick={() => setMoreOpen(o => !o)} aria-expanded={moreOpen}>
+                    <span className="more-toggle-icon" style={{ display: 'inline-block', transform: moreOpen ? 'rotate(0deg)' : 'rotate(-90deg)', transition: 'transform 0.2s' }}>↓</span>
+                    More Projects
+                  </button>
+                  {moreOpen && (
+                    <div className="projects-grid">
+                      {filteredMore.map((p, i) => renderProjectCard(p, i + MAIN_PROJECTS.length))}
+                    </div>
+                  )}
                 </div>
               )}
-            </div>
+            </>
           )}
         </div>
       </section>
